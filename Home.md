@@ -5,7 +5,7 @@ XNAEnviroment is a project made in C# with XNA framework. It's a game engine dev
 ## HOW TO USE:
 ### KEYS:
 * W, A, S, D - control the position of camera
-* Shift - increase the volocity of camera
+* Shift - increase the speed of camera
 * Space - change time mode: manual, automatic, real time
 * T - turn on/off terrain
 * P - screenshot
