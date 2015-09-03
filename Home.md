@@ -34,6 +34,20 @@ camera = new FreeCamera((Vector3)POSITION, (float)YAW, (float)PITCH, (float)NEAR
 terrain.textureTiling[OBJECT] = TILING_VALUE;
 //OBJECT = 0-3; TILING_VALUE = any value you want
 ```
+* To change terrain's textures:
+```C#
+//in LoadContent() change the value like that:
+terrain.MAP = Content.Load<Texture2D>(TEXTURE_PATH);
+//MAP can be: WeightMap, RTexture, GTexture, BTexture, DetailTexture
+//for DetailTexture, the variable DetailDistance must be set greater than 0 (somewhere between 10 and 2000-3000)
+terrain.DetailDistance = VALUE;
+```
+
+### Minimum system requirements:
+* CPU: 1.8GHz dual core or with multi-threading support
+* GPU: with Shader Model 3.0 and DirectX9.0c 
+* RAM: 1GB
+* HDD: 300MB 
 
 ## Screenshots
 ![Beach](https://github.com/razvanalex/XNAEnviroment/blob/master/WindowsGame2/WindowsGame2/WindowsGame2/bin/x86/Debug/ScreenShots/ScreenShot_10.png)
