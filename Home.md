@@ -28,6 +28,12 @@ models.Add(new Models(Content.Load<Model>("MODEL.fbx"), (Vector3)POSITION, (Vect
 ```C#
 camera = new FreeCamera((Vector3)POSITION, (float)YAW, (float)PITCH, (float)NEAR_PLANE, (float)FAR_PLANE, GraphicsDevice);
 ```
+* To change texture tiling:
+```C#
+//in LoadContent() change the value like that:
+terrain.textureTiling[OBJECT] = TILING_VALUE;
+//OBJECT = 0-3; TILING_VALUE = any value you want
+```
 
 ## Screenshots
 ![Beach](https://github.com/razvanalex/XNAEnviroment/blob/master/WindowsGame2/WindowsGame2/WindowsGame2/bin/x86/Debug/ScreenShots/ScreenShot_10.png)
