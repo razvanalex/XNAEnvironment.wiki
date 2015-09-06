@@ -42,6 +42,43 @@ terrain.MAP = Content.Load<Texture2D>(TEXTURE_PATH);
 //for DetailTexture, the variable DetailDistance must be set greater than 0 (somewhere between 10 and 2000-3000)
 terrain.DetailDistance = VALUE;
 ```
+* To add texture:
+
+1) first you have to add textures files(TEXTURE_NAME.bmp/png/etc... and TEXTURE_NAME_MAP.bmp/png/etc...) in Content\textures\Terrain\ in a NewFolder(TEXTURE_NAME_PATH)
+
+2) in Game.cs add in TerrainTextures():
+```C# 
+terrain.TexturesMaps[INDEX] = Content.Load<Texture2D>("TEXTURE_NAME_PATH//TEXTURE_NAME_MAP");
+terrain.Textures[INDEX] = Content.Load<Texture2D>("TEXTURE_NAME_PATH//TEXTURE_NAME");
+terrain.textureTiling[INDEX] = VALUE;
+```
+
+  3) in Terrain.cs change:
+```C#
+public const int NoOfTextures = INDEX;
+```
+
+  4) in terrain.fx change:
+```C#
+const static int NoOfTextures = INDEX;
+```
+
+  5) in terrain.fx add:
+```HLSL
+texture TextureINDEX;
+```
+
+  6) in ``` sampler TextureSampler[NoOfTextures] = { ``` add
+```HLSL
+sampler_state {
+  texture = <TextureINDEX>;
+  AddressU = Wrap;
+  AddressV = Wrap;
+  MinFilter = Anisotropic;
+  MagFilter = Anisotropic;
+}
+```
+
 
 ### Minimum system requirements:
 * CPU: 1.8GHz dual core or with multi-threading support
